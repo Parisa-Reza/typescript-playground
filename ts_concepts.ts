@@ -63,6 +63,43 @@ interface Persona {
 // let b: string = a   // ❌ Error (Type checking enforced)
 // Safer.
 
+// GERNERIC - A reusable type-safe template where the type is provided later.
+
+interface Box <T> {
+ content : T
+}
+const numberBox : Box<number> = {
+    content : 10
+}
+
+const stringBox : Box<string> ={
+    content : "hellooooo"
+}
+
+// real application
+interface PromiseAPI <T>{
+    respone : number,
+    data : T
+}
+const promiseApi : PromiseAPI <{animal : string}> ={
+    respone :200,
+    data : {animal : "cat"}
+}
+
+//////
+function WrapInArray<T> (item : T) : T {
+return item
+}
+
+WrapInArray(10);
+WrapInArray("hell0");
+WrapInArray({ name: "Parisa", age: 89 });
+
+function pair<A,B> (a:A,b:B): [A,B] {
+ return [a,b]
+}
+
+// function _name<generic> (parameter : generic) : return generic[] {code......}
 
 
 let a: number = 23;
@@ -384,41 +421,6 @@ type merged = Record<Cartoon,Info> // Record< key, type >
 // @ts-ignore
 console.log (isRectangle(c));
 // [LOG]: true
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
